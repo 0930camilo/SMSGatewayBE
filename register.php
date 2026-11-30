@@ -1,9 +1,9 @@
 <?php
 
-include_once "config.php";
-include_once "db.php";
-include_once "headers.php";
-include_once "authfunctions.php";
+require_once __DIR__ . "/config.php";
+require_once __DIR__ . "/headers.php";
+require_once __DIR__ . "/db.php";
+require_once __DIR__ . "/authfunctions.php";
 
 validateRequest(REQ_APP_USERNAME, REQ_APP_PASSWORD);
 

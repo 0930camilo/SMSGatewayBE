@@ -1,6 +1,6 @@
 <?php
 
-include_once "config.php";
+require_once __DIR__ . "/config.php";
 
 function firebase_base64url_encode($value) {
     return rtrim(strtr(base64_encode($value), "+/", "-_"), "=");
@@ -42,14 +42,16 @@ function firebase_post($url, $headers, $body) {
 }
 
 function send_fcm_notification($token, $phone, $message) {
-    if (!is_readable(FIREBASE_SERVICE_ACCOUNT_PATH)) {
-        error_log("Firebase service account file is not readable.");
-        return false;
+    $credentialsJson = FIREBASE_SERVICE_ACCOUNT_JSON;
+    if ($credentialsJson === "") {
+        if (!is_readable(FIREBASE_SERVICE_ACCOUNT_PATH)) {
+            error_log("Firebase service account is not configured.");
+            return false;
+        }
+        $credentialsJson = file_get_contents(FIREBASE_SERVICE_ACCOUNT_PATH);
     }
-
-    $credentialsJson = file_get_contents(FIREBASE_SERVICE_ACCOUNT_PATH);
     if ($credentialsJson === false) {
-        error_log("Could not read Firebase service account file.");
+        error_log("Could not read Firebase service account configuration.");
         return false;
     }
 
