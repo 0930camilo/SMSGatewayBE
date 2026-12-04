@@ -23,7 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $phone = isset($_POST['PHONE']) && is_string($_POST['PHONE']) ? trim($_POST['PHONE']) : "";
 $message = isset($_POST['MESSAGE']) && is_string($_POST['MESSAGE']) ? $_POST['MESSAGE'] : "";
 $adminId = isset($_POST['ADMIN_ID']) && is_string($_POST['ADMIN_ID']) ? trim($_POST['ADMIN_ID']) : "";
-$smsCode = isset($_POST['SMS_CODE']) && is_string($_POST['SMS_CODE']) ? trim($_POST['SMS_CODE']) : "";
+$smsCode = isset($_POST['SMS_CODE']) && is_string($_POST['SMS_CODE'])
+    ? strtoupper(trim($_POST['SMS_CODE']))
+    : "";
 $requestedSmsNumber = isset($_POST['SMS_NUMBER']) && is_string($_POST['SMS_NUMBER'])
     ? trim($_POST['SMS_NUMBER'])
     : "";
@@ -97,7 +99,7 @@ if ($smsCode !== "") {
     }
 }
 
-if (!$device && $adminId !== "") {
+if (!$device && $adminId !== "" && $smsCode === "") {
     $stmt = $conn->prepare(
         "SELECT fcm_token, administrador_id, sms_code, phone_number
          FROM fcm_tokens

@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $smsCode = isset($_POST['SMS_CODE']) && is_string($_POST['SMS_CODE'])
-    ? trim($_POST['SMS_CODE'])
+    ? strtoupper(trim($_POST['SMS_CODE']))
     : "";
 $fcmToken = isset($_POST['FCM_TOKEN']) && is_string($_POST['FCM_TOKEN'])
     ? trim($_POST['FCM_TOKEN'])
