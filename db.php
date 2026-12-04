@@ -3,15 +3,15 @@
 include_once __DIR__ . "/config.php";
 
 /** Open a MySQL/TiDB connection, enabling verified TLS when a CA is configured. */
-function db_connect()
+function db_connect_to($serverName, $username, $password, $databaseName, $port, $caPath)
 {
     mysqli_report(MYSQLI_REPORT_OFF);
 
-    if (DB_SSL_CA === "") {
-        $conn = mysqli_connect(DB_SERVER_NAME, DB_USERNAME, DB_PASSWORD, DB_NAME, DB_PORT);
+    if ($caPath === "") {
+        $conn = mysqli_connect($serverName, $username, $password, $databaseName, $port);
     } else {
-        if (!is_file(DB_SSL_CA) || !is_readable(DB_SSL_CA)) {
-            error_log("Database CA certificate is missing or unreadable: " . DB_SSL_CA);
+        if (!is_file($caPath) || !is_readable($caPath)) {
+            error_log("Database CA certificate is missing or unreadable: " . $caPath);
             return false;
         }
 
@@ -20,18 +20,18 @@ function db_connect()
             return false;
         }
 
-        if (!@mysqli_ssl_set($conn, null, null, DB_SSL_CA, null, null)) {
+        if (!@mysqli_ssl_set($conn, null, null, $caPath, null, null)) {
             error_log("Could not configure the database CA certificate.");
             return false;
         }
 
         $connected = @mysqli_real_connect(
             $conn,
-            DB_SERVER_NAME,
-            DB_USERNAME,
-            DB_PASSWORD,
-            DB_NAME,
-            DB_PORT,
+            $serverName,
+            $username,
+            $password,
+            $databaseName,
+            $port,
             null,
             MYSQLI_CLIENT_SSL
         );
@@ -49,6 +49,38 @@ function db_connect()
     }
 
     return $conn;
+}
+
+function db_connect()
+{
+    return db_connect_to(
+        DB_SERVER_NAME,
+        DB_USERNAME,
+        DB_PASSWORD,
+        DB_NAME,
+        DB_PORT,
+        DB_SSL_CA
+    );
+}
+
+function db_connect_sms_admin()
+{
+    if (SMS_ADMIN_DB_SERVER_NAME === ""
+        || SMS_ADMIN_DB_NAME === ""
+        || SMS_ADMIN_DB_USERNAME === ""
+        || SMS_ADMIN_DB_PASSWORD === "") {
+        error_log("SMS administrator database connection settings are incomplete.");
+        return false;
+    }
+
+    return db_connect_to(
+        SMS_ADMIN_DB_SERVER_NAME,
+        SMS_ADMIN_DB_USERNAME,
+        SMS_ADMIN_DB_PASSWORD,
+        SMS_ADMIN_DB_NAME,
+        SMS_ADMIN_DB_PORT,
+        SMS_ADMIN_DB_SSL_CA
+    );
 }
 
 ?>

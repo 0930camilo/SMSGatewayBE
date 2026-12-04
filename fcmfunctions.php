@@ -41,7 +41,7 @@ function firebase_post($url, $headers, $body) {
     return array("success" => true, "response" => $response);
 }
 
-function send_fcm_notification($token, $phone, $message) {
+function send_fcm_notification($token, $phone, $message, $smsNumber) {
     $credentialsJson = FIREBASE_SERVICE_ACCOUNT_JSON;
     if ($credentialsJson === "") {
         if (!is_readable(FIREBASE_SERVICE_ACCOUNT_PATH)) {
@@ -111,6 +111,7 @@ function send_fcm_notification($token, $phone, $message) {
             "data" => array(
                 "phone" => (string) $phone,
                 "message" => (string) $message,
+                "sms_number" => (string) $smsNumber,
             ),
         ),
     ));

@@ -26,9 +26,18 @@ USE `db_proysmsgateway`;
 --
 
 CREATE TABLE `fcm_tokens` (
-  `ID` bigint(20) NOT NULL,
-  `TOKEN` varchar(300) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ACTIVO` varchar(1) COLLATE utf8mb4_unicode_ci DEFAULT 'S'
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `administrador_id` bigint(20) unsigned NOT NULL,
+  `sms_code` varchar(12) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fcm_token` varchar(1000) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `phone_number` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_fcm_token` (`fcm_token`),
+  KEY `idx_sms_code` (`sms_code`),
+  KEY `idx_administrador_active` (`administrador_id`,`active`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -38,8 +47,6 @@ CREATE TABLE `fcm_tokens` (
 --
 -- Indices de la tabla `fcm_tokens`
 --
-ALTER TABLE `fcm_tokens`
-  ADD PRIMARY KEY (`ID`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -48,8 +55,6 @@ ALTER TABLE `fcm_tokens`
 --
 -- AUTO_INCREMENT de la tabla `fcm_tokens`
 --
-ALTER TABLE `fcm_tokens`
-  MODIFY `ID` bigint(20) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

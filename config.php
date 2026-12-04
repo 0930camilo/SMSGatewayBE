@@ -13,6 +13,16 @@ $defaultCaPath = PHP_OS_FAMILY === "Windows"
     : "/etc/ssl/certs/ca-certificates.crt";
 define("DB_SSL_CA", getenv("DB_SSL_CA") ?: $defaultCaPath);
 
+define("SMS_ADMIN_DB_SERVER_NAME", getenv("SMS_ADMIN_DB_SERVER_NAME") ?: "");
+define("SMS_ADMIN_DB_NAME", getenv("SMS_ADMIN_DB_NAME") ?: "");
+define("SMS_ADMIN_DB_USERNAME", getenv("SMS_ADMIN_DB_USERNAME") ?: "");
+define(
+    "SMS_ADMIN_DB_PASSWORD",
+    getenv("SMS_ADMIN_DB_PASSWORD") !== false ? getenv("SMS_ADMIN_DB_PASSWORD") : ""
+);
+define("SMS_ADMIN_DB_PORT", (int)(getenv("SMS_ADMIN_DB_PORT") ?: 4000));
+define("SMS_ADMIN_DB_SSL_CA", getenv("SMS_ADMIN_DB_SSL_CA") ?: DB_SSL_CA);
+
 define("REQ_APP_USERNAME", getenv("REQ_APP_USERNAME") ?: "");
 define("REQ_APP_PASSWORD", getenv("REQ_APP_PASSWORD") ?: "");
 define("REQ_CUSTOMER_USERNAME", getenv("REQ_CUSTOMER_USERNAME") ?: "");
