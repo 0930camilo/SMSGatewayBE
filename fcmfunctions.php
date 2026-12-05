@@ -113,6 +113,9 @@ function send_fcm_notification($token, $phone, $message, $smsNumber) {
                 "message" => (string) $message,
                 "sms_number" => (string) $smsNumber,
             ),
+            "android" => array(
+                "priority" => "HIGH",
+            ),
         ),
     ));
     if ($fcmPayload === false) {
